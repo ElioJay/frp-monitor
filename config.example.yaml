@@ -1,0 +1,11 @@
+# frp-monitor 配置样例。真实部署请复制为 config.yaml 并填入真实值（config.yaml 不入库）。
+frps:
+  api_addr: "127.0.0.1:7500"   # frps dashboard/admin API 地址（同机本地访问）
+  api_user: "admin"            # dashboard_user
+  api_password: "changeme"     # dashboard_pwd
+poll_interval: "15s"           # 采集间隔
+group_rule:
+  separators: ["_", "-"]       # host 分组分隔符（按顺序优先匹配）
+  segment: 0                   # 取切分后的第几段作为 host
+database:
+  path: "./frp-monitor.db"     # SQLite 文件路径
