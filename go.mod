@@ -3,6 +3,7 @@ module frp-monitor
 go 1.26.2
 
 require (
+	github.com/kardianos/service v1.2.4
 	golang.org/x/crypto v0.50.0
 	gopkg.in/yaml.v3 v3.0.1
 	modernc.org/sqlite v1.48.1
