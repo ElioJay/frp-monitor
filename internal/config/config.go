@@ -62,12 +62,63 @@ type DatabaseConfig struct {
 	Path string `yaml:"path"`
 }
 
+// WebUser 是一个 Web 登录账号（密码以 bcrypt 哈希存储）。
+type WebUser struct {
+	Name         string `yaml:"name"`
+	PasswordHash string `yaml:"password_hash"`
+}
+
+// WebConfig 是 Web 服务配置。
+type WebConfig struct {
+	Listen string    `yaml:"listen"` // 监听地址，如 0.0.0.0:8080
+	Users  []WebUser `yaml:"users"`  // 登录账号列表
+}
+
+// DingTalkConfig 钉钉机器人配置。
+type DingTalkConfig struct {
+	Enabled bool   `yaml:"enabled"`
+	Webhook string `yaml:"webhook"`
+	Secret  string `yaml:"secret"` // 可选：加签密钥
+}
+
+// WeComConfig 企业微信机器人配置。
+type WeComConfig struct {
+	Enabled bool   `yaml:"enabled"`
+	Webhook string `yaml:"webhook"`
+}
+
+// EmailConfig 邮件（SMTP）配置。
+type EmailConfig struct {
+	Enabled  bool     `yaml:"enabled"`
+	SMTP     string   `yaml:"smtp"` // host:port
+	Username string   `yaml:"username"`
+	Password string   `yaml:"password"`
+	From     string   `yaml:"from"`
+	To       []string `yaml:"to"`
+}
+
+// ChannelsConfig 告警渠道集合。
+type ChannelsConfig struct {
+	DingTalk DingTalkConfig `yaml:"dingtalk"`
+	WeCom    WeComConfig    `yaml:"wecom"`
+	Email    EmailConfig    `yaml:"email"`
+}
+
+// AlertConfig 告警配置。
+type AlertConfig struct {
+	OfflineThreshold int            `yaml:"offline_threshold"` // 连续 N 次 offline 才确认下线
+	Cooldown         Duration       `yaml:"cooldown"`          // 同代理告警冷却
+	Channels         ChannelsConfig `yaml:"channels"`
+}
+
 // Config 是 frp-monitor 的总配置。
 type Config struct {
 	Frps         FrpsConfig     `yaml:"frps"`
 	PollInterval Duration       `yaml:"poll_interval"`
 	GroupRule    GroupRule      `yaml:"group_rule"`
 	Database     DatabaseConfig `yaml:"database"`
+	Web          WebConfig      `yaml:"web"`
+	Alert        AlertConfig    `yaml:"alert"`
 }
 
 // Load 读取并解析配置文件。
@@ -85,6 +136,17 @@ func Load(path string) (*Config, error) {
 	}
 	if cfg.Database.Path == "" {
 		return nil, fmt.Errorf("database.path is required")
+	}
+
+	// 合理默认值：未配置时给出可用缺省。
+	if cfg.Web.Listen == "" {
+		cfg.Web.Listen = "0.0.0.0:8080"
+	}
+	if cfg.Alert.OfflineThreshold <= 0 {
+		cfg.Alert.OfflineThreshold = 1
+	}
+	if cfg.Alert.Cooldown.Std() <= 0 {
+		cfg.Alert.Cooldown = Duration(5 * time.Minute)
 	}
 	return &cfg, nil
 }

@@ -9,3 +9,31 @@ group_rule:
   segment: 0                   # 取切分后的第几段作为 host
 database:
   path: "./frp-monitor.db"     # SQLite 文件路径
+
+# Web 看板与登录
+web:
+  listen: "0.0.0.0:8080"       # Web 监听地址
+  users:
+    # 用 `frp-monitor passwd <明文密码>` 生成 bcrypt 哈希，填到 password_hash
+    - name: "admin"
+      password_hash: "$2a$10$REPLACE_WITH_BCRYPT_HASH"
+
+# 告警
+alert:
+  offline_threshold: 2         # 连续 N 次轮询仍 offline 才确认下线（去抖）
+  cooldown: "5m"               # 同一代理告警冷却，防抖动刷屏
+  channels:
+    dingtalk:
+      enabled: false
+      webhook: ""              # 钉钉机器人 webhook
+      secret: ""               # 可选：加签密钥
+    wecom:
+      enabled: false
+      webhook: ""              # 企业微信机器人 webhook
+    email:
+      enabled: false
+      smtp: ""                 # SMTP 服务器 host:port
+      username: ""
+      password: ""
+      from: ""
+      to: []                   # 收件人列表
