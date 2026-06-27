@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>frp-monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 登录页 -->
+<div id="login" class="login hidden">
+  <form id="login-form">
+    <h1>frp-monitor</h1>
+    <input id="user" placeholder="用户名" autocomplete="username">
+    <input id="password" type="password" placeholder="密码" autocomplete="current-password">
+    <button type="submit">登录</button>
+    <div id="login-error" class="error"></div>
+  </form>
+</div>
+
+<!-- 看板 -->
+<div id="app" class="hidden">
+  <header>
+    <h1>frp-monitor</h1>
+    <div id="summary" class="summary"></div>
+    <button id="logout">退出</button>
+  </header>
+  <main id="hosts"></main>
+</div>
+
+<!-- 主机详情弹层 -->
+<div id="detail" class="detail hidden">
+  <div class="detail-box">
+    <button id="detail-close">×</button>
+    <h2 id="detail-title"></h2>
+    <div id="detail-proxies"></div>
+    <h3>事件</h3>
+    <div id="detail-events"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

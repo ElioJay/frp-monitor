@@ -1,0 +1,88 @@
+/* frp-monitor 看板样式（简洁深色）。 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #0f1419;
+  color: #e6e6e6;
+}
+.hidden { display: none !important; }
+
+/* 登录 */
+.login {
+  display: flex; align-items: center; justify-content: center; height: 100vh;
+}
+.login form {
+  display: flex; flex-direction: column; gap: 12px;
+  background: #1a2029; padding: 32px; border-radius: 10px; width: 280px;
+}
+.login h1 { margin: 0 0 8px; font-size: 20px; text-align: center; }
+.login input {
+  padding: 10px; border: 1px solid #2c3440; border-radius: 6px;
+  background: #0f1419; color: #e6e6e6;
+}
+.login button, header button {
+  padding: 10px; border: none; border-radius: 6px;
+  background: #2f81f7; color: #fff; cursor: pointer;
+}
+.error { color: #f85149; font-size: 13px; min-height: 16px; text-align: center; }
+
+/* 头部 */
+header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 12px 20px; background: #161b22; border-bottom: 1px solid #21262d;
+  position: sticky; top: 0;
+}
+header h1 { font-size: 18px; margin: 0; }
+.summary { flex: 1; color: #adbac7; font-size: 14px; }
+.summary .ok { color: #3fb950; }
+.summary .bad { color: #f85149; font-weight: bold; }
+header button { background: #30363d; }
+
+/* 卡片 */
+main { padding: 16px 20px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+.empty { color: #8b949e; }
+.card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; overflow: hidden; }
+.card.all-on { border-left: 4px solid #3fb950; }
+.card.all-off { border-left: 4px solid #f85149; }
+.card.partial { border-left: 4px solid #d29922; }
+.card-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; cursor: pointer; background: #1a2029;
+}
+.card-head .ratio { color: #8b949e; font-size: 13px; }
+.proxies { padding: 4px 0; }
+.proxy {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 14px; font-size: 13px; border-top: 1px solid #21262d;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.dot.on { background: #3fb950; }
+.dot.off { background: #f85149; }
+.pname { font-weight: 600; min-width: 120px; }
+.ptype { color: #8b949e; width: 44px; }
+.pep { color: #79c0ff; width: 90px; }
+.ptraf { color: #adbac7; }
+.pconn { color: #8b949e; }
+.powner { color: #d2a8ff; flex: 1; text-align: right; }
+.edit {
+  background: #21262d; color: #adbac7; border: none; border-radius: 4px;
+  padding: 2px 8px; cursor: pointer; font-size: 12px;
+}
+
+/* 详情弹层 */
+.detail {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+}
+.detail-box {
+  background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+  padding: 20px; width: min(680px, 92vw); max-height: 84vh; overflow: auto; position: relative;
+}
+.detail-box h2 { margin-top: 0; }
+#detail-close {
+  position: absolute; top: 10px; right: 14px; background: none; border: none;
+  color: #8b949e; font-size: 24px; cursor: pointer;
+}
+.dproxy { padding: 6px 0; border-bottom: 1px solid #21262d; }
+.devent { font-size: 13px; color: #adbac7; padding: 3px 0; font-family: monospace; }
