@@ -1,0 +1,28 @@
+# 测试目录不推送远程（团队约定）
+/tests/
+
+# 构建产物
+/frp-monitor
+/frp-monitor.exe
+*.exe
+/dist/
+
+# 运行时数据（SQLite 数据库）
+*.db
+*.db-shm
+*.db-wal
+
+# 含密钥的真实配置，不入库（仅提交 config.example.yaml）
+/config.yaml
+
+# 日志
+*.log
+nohup.out
+out.log
+
+# 依赖与 IDE
+/vendor/
+.idea/
+
+docs/superpowers
+
